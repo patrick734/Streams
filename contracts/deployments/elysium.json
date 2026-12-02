@@ -1,0 +1,9 @@
+{
+  "chainId": 99901,
+  "deployBlock": 15001344,
+  "owner": "0xCe61891E69F4D6812Da869011CB9F4bd5592C2eb",
+  "treasury": "0xCe61891E69F4D6812Da869011CB9F4bd5592C2eb",
+  "StreamFeeVault": "0x762483c283fcad3C0A486FdF2424f167a15A727b",
+  "Streams": "0x8D2094aC9AA4a74dBe32f655CB5C2E6a595E8fb8",
+  "streamFee": "20000000000000000"
+}
