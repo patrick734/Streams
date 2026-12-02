@@ -15,7 +15,7 @@ export const SITE = {
     streams: "0x8D2094aC9AA4a74dBe32f655CB5C2E6a595E8fb8" as `0x${string}` | "",
     feeVault: "0x762483c283fcad3C0A486FdF2424f167a15A727b" as `0x${string}` | "",
     /** The $STREAM token, once launched on Montra. */
-    token: "" as `0x${string}` | "",
+    token: "0x697ff8ce69b7ff3cf507e10978b0c0e3bea55ee7" as `0x${string}` | "",
   },
 
   /** How many of the latest streams the "recent" list reads. */
