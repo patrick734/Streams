@@ -10,7 +10,7 @@ import { erc20Abi, streamsAbi } from "@/lib/abis";
 import { useAsset } from "@/lib/asset";
 import { explorerTx } from "@/lib/chain";
 import { amount as fmt } from "@/lib/format";
-import { explain, useReadyWallet } from "@/lib/hooks";
+import { confirmed, explain, useReadyWallet } from "@/lib/hooks";
 import { contract, DAY, dateOf, parseList, perDay } from "@/lib/streams";
 import { AssetField, ListField, Problems } from "./asset-field";
 import { Section } from "./ui";
@@ -93,7 +93,7 @@ export function CreateStream() {
           setBusy(`Approve ${asset.symbol} in your wallet…`);
           const h = await writeContractAsync({ address: asset.token, abi: erc20Abi, functionName: "approve", args: [contract.address, total], chainId: ELYSIUM.id });
           setBusy("Approving…");
-          await pc!.waitForTransactionReceipt({ hash: h });
+          await confirmed(pc!, h);
         }
       }
       setBusy("Start the stream: confirm in wallet…");
@@ -111,7 +111,7 @@ export function CreateStream() {
           })
         : await writeContractAsync({ ...contract, functionName: "create", args: [asset.token, entries[0].recipient, total, start, cliff, end, cancelable], value });
       setBusy("Starting…");
-      const r = await pc!.waitForTransactionReceipt({ hash });
+      const r = await confirmed(pc!, hash);
       const ids = parseEventLogs({ abi: streamsAbi, logs: r.logs, eventName: "StreamCreated" }).map((e) => e.args.id);
       setMsg({
         text: ids.length > 1 ? `${ids.length} streams started (#${ids[0]}–#${ids[ids.length - 1]}).` : `Stream #${ids[0] ?? "?"} started: ${fmt(total, dec)} ${asset.symbol} over ${days} day${Number(days) === 1 ? "" : "s"}.`,

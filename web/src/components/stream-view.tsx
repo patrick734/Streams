@@ -7,7 +7,7 @@ import { useAccount, usePublicClient, useReadContract, useWriteContract } from "
 import { ELYSIUM, IS_LIVE } from "@/config/site";
 import { explorerAddress, explorerTx } from "@/lib/chain";
 import { amount as fmt, short } from "@/lib/format";
-import { explain, useReadyWallet } from "@/lib/hooks";
+import { confirmed, explain, useReadyWallet } from "@/lib/hooks";
 import { contract, dateOf, perDay, span, status, STATUS_LABEL, unlockedAt, useClock, useMeta, useStreams } from "@/lib/streams";
 import { Progress } from "./stream-row";
 import { Stat } from "./ui";
@@ -73,7 +73,7 @@ export function StreamView({ id }: { id: bigint }) {
       setBusy("Confirm in your wallet…");
       const hash = await write();
       setBusy(`${label}…`);
-      await pc!.waitForTransactionReceipt({ hash });
+      await confirmed(pc!, hash);
       setMsg({ text: done, tx: hash });
       setAmt("");
       setTo("");
